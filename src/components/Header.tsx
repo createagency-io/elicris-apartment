@@ -65,7 +65,7 @@ export function Header() {
             className="flex items-center gap-3"
             aria-label={`${brand.name}, back to top`}
           >
-            <Monogram className="h-8 w-7 text-brass" strokeWidth={1.6} />
+            <Monogram className="h-9 w-9 text-brass" strokeWidth={1.2} />
             <span className="leading-none">
               <span className="block font-serif text-xl tracking-[0.28em]">{brand.shortName.toUpperCase()}</span>
               <span className="mt-1 block text-[0.55rem] tracking-[0.42em] opacity-70">APARTMENT</span>

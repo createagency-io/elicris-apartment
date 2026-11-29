@@ -19,6 +19,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // Full site address, so link previews (WhatsApp, Instagram…) can find the
+  // preview image. Set automatically by the GitHub Pages workflow.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: `${brand.name} · Serviced apartments in ${brand.area}, Lagos`,
   description:
     "Serviced apartments at 86 Oduduwa Crescent, Ikeja GRA. A home in GRA, serviced like a hotel: 24/7 power, security, housekeeping and easy WhatsApp booking.",

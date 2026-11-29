@@ -5,19 +5,19 @@
    to open a component to change content.
 
    PHOTOS
-   • Right now most photos are placeholders from Unsplash (free licence).
-   • To use the client's photos: drop them into /public/images and change
-     the path, e.g.  image: ph("1600210492486-724fe5c67fb0")
-                 →  image: "/images/living-room.jpg"
-   • Landscape photos ~2400px wide are ideal. JPG is fine: Next.js
-     automatically converts them to AVIF/WebP for visitors.
+   • Photos in /public/images/elicris/ come from the client's existing
+     website (elicrishotels.com). They are small (≈600px wide) and are a
+     stand-in until the new photoshoot. See ASSETS.md for what's needed.
+   • To swap a photo: put the new file in /public/images and change the
+     path below, e.g.  img("lounge-chandelier")  →  "/images/living-room.webp"
+   • Compress photos first (https://squoosh.app, WebP, under ~400 KB):
+     GitHub Pages can't shrink them for you.
 
    Anything marked  ⚠ CONFIRM WITH CLIENT  is a guess and must be checked.
    ===================================================================== */
 
-/** Builds an Unsplash placeholder URL. Delete once real photos are in. */
-const ph = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=2400&q=80`;
+/** The client's current photos (from elicrishotels.com), in /public/images/elicris/. */
+const img = (name: string) => `/images/elicris/${name}.webp`;
 
 /* ---------------------------------------------------------------------
    Brand & contact
@@ -30,6 +30,7 @@ export const brand = {
   area: "Ikeja GRA",
   city: "Lagos",
   address: "86 Oduduwa Crescent, Ikeja GRA, Lagos, Nigeria",
+  // ⚠ CONFIRM: elicrishotels.com lists +234 916 714 0000. Which number takes bookings?
   phoneDisplay: "+234 805 555 0061",
   phoneHref: "tel:+2348055550061",
   /** Digits only, international format, no "+". Used for wa.me links. */
@@ -47,12 +48,12 @@ export const whatsappLink = (message: string) =>
    Navigation (menu overlay). `href` must match a section id.
    --------------------------------------------------------------------- */
 export const nav = [
-  { label: "Apartments", href: "#apartments", image: ph("1600607687939-ce8a6c25118c") },
-  { label: "Inside", href: "#inside", image: ph("1616486338812-3dadae4b4ace") },
-  { label: "Facilities", href: "#facilities", image: ph("1582719478250-c89cae4dc85b") },
-  { label: "Location", href: "#location", image: ph("1600596542815-ffad4c1539a9") },
-  { label: "Gallery", href: "#gallery", image: ph("1618221195710-dd6b41faaea6") },
-  { label: "Book", href: "#book", image: ph("1505693416388-ac5ce068fe85") },
+  { label: "Apartments", href: "#apartments", image: img("suite-lounge") },
+  { label: "Inside", href: "#inside", image: img("lounge-chandelier") },
+  { label: "Facilities", href: "#facilities", image: img("pool") },
+  { label: "Location", href: "#location", image: img("gate-entrance") },
+  { label: "Gallery", href: "#gallery", image: img("one-bed-suite") },
+  { label: "Book", href: "#book", image: img("bedroom-panelled") },
 ];
 
 /* ---------------------------------------------------------------------
@@ -69,9 +70,9 @@ export const hero = {
 
   /** The 2.5D walk-in uses three photos, in this order. */
   scenes: {
-    street: ph("1600596542815-ffad4c1539a9"), // outside, at dusk
-    door: ph("1600585154340-be6161a56a0c"), // the entrance
-    living: ph("1600210492486-724fe5c67fb0"), // the living room
+    street: img("gate-entrance"), // the gated front, from the street
+    door: img("building-front"), // the building entrance
+    living: img("lounge-chandelier"), // the living room
   },
 
   /**
@@ -120,10 +121,13 @@ export type Apartment = {
 
 export const apartmentsIntro = {
   eyebrow: "The apartments",
-  title: "Four ways\nto stay",
-  body: "Each apartment is fully furnished and serviced daily, with a real kitchen, fast Wi-Fi and power that never blinks.",
+  title: "Three ways\nto stay",
+  body: "Each apartment is fully furnished and serviced, with modern, comfortable finishes, fast Wi-Fi and power that never blinks.",
 };
 
+// Types and prices taken from elicrishotels.com/apartment (Studio ₦80,000,
+// One Bed ₦120,000, Two Bed ₦150,000). ⚠ CONFIRM they are current.
+// Sizes, guest numbers and features are still guesses. ⚠ CONFIRM
 export const apartments: Apartment[] = [
   {
     id: "studio",
@@ -132,14 +136,14 @@ export const apartments: Apartment[] = [
     bedrooms: 0,
     bathrooms: 1,
     sleeps: 2,
-    sizeSqm: 38,
-    priceFrom: 85000, // ⚠ CONFIRM
+    sizeSqm: 35, // ⚠ CONFIRM
+    priceFrom: 80000,
     tagline: "For the solo traveller who wants it simple",
     description:
-      "An open-plan studio with a king bed, a work desk by the window and a compact kitchen. Ideal for business trips and short stays.",
-    features: ["King bed", "Work desk", "Kitchenette", "Smart TV", "Rain shower"],
-    image: ph("1522708323590-d24dbb6b0267"),
-    gallery: [ph("1502672260266-1c1ef2d93688"), ph("1584622650111-993a426fbf0a")],
+      "An open-plan studio with a large bed, a kitchenette and a smart TV, complemented with modern amenities for a wonderful stay. Ideal for business trips and short stays.",
+    features: ["Large bed", "Kitchenette", "Smart TV", "Air-conditioning", "Work desk"],
+    image: img("studio"),
+    gallery: [img("workspace"), img("bedroom-desk")],
   },
   {
     id: "one-bedroom",
@@ -148,14 +152,14 @@ export const apartments: Apartment[] = [
     bedrooms: 1,
     bathrooms: 1,
     sleeps: 2,
-    sizeSqm: 62,
-    priceFrom: 120000, // ⚠ CONFIRM
-    tagline: "A separate living room and a quiet bedroom",
+    sizeSqm: 55, // ⚠ CONFIRM
+    priceFrom: 120000,
+    tagline: "A sitting area and a quiet bedroom",
     description:
-      "A calm bedroom with blackout curtains, a separate living room for guests or calls, and a fully equipped kitchen.",
-    features: ["King bed", "Separate lounge", "Full kitchen", "Washer", "Balcony"],
-    image: ph("1631049307264-da0ec9d70304"),
-    gallery: [ph("1616594039964-ae9021a400a0"), ph("1556911220-bff31c812dba")],
+      "A calm bedroom with heavy curtains and soft lighting, a sitting area for guests or calls, and modern, luxurious finishes throughout.",
+    features: ["King bed", "Sitting area", "Smart TV", "Mini fridge", "Air-conditioning"],
+    image: img("one-bed-suite"),
+    gallery: [img("suite-lounge"), img("bedroom-warm")],
   },
   {
     id: "two-bedroom",
@@ -164,35 +168,21 @@ export const apartments: Apartment[] = [
     bedrooms: 2,
     bathrooms: 2,
     sleeps: 4,
-    sizeSqm: 95,
-    priceFrom: 180000, // ⚠ CONFIRM
+    sizeSqm: 90, // ⚠ CONFIRM
+    priceFrom: 150000,
     tagline: "Room for family, friends or a small team",
     description:
-      "Two en-suite bedrooms either side of a generous living and dining room. The most-booked apartment for families and longer stays.",
-    features: ["2 en-suite bedrooms", "Dining for 6", "Full kitchen", "Washer & dryer", "Balcony"],
-    image: ph("1600607687939-ce8a6c25118c"),
-    gallery: [ph("1600566753086-00f18fb6b3ea"), ph("1552321554-5fefe8c9ef14")],
-  },
-  {
-    id: "three-bedroom",
-    name: "Three-Bedroom Penthouse",
-    shortName: "3-Bedroom",
-    bedrooms: 3,
-    bathrooms: 3,
-    sleeps: 6,
-    sizeSqm: 160,
-    priceFrom: 290000, // ⚠ CONFIRM
-    tagline: "The top floor, with space to entertain",
-    description:
-      "Our largest apartment: three en-suite bedrooms, a wide lounge that opens to a private terrace, and a chef's kitchen.",
-    features: ["3 en-suite bedrooms", "Private terrace", "Chef's kitchen", "Guest WC", "Dedicated parking"],
-    image: ph("1600566753190-17f0baa2a6c3"),
-    gallery: [ph("1618221195710-dd6b41faaea6"), ph("1582719478250-c89cae4dc85b")],
+      "Two bedrooms and an open-plan lounge with a chandelier, sofas and a kitchenette. Experience luxury in style, ideal for families and longer stays.",
+    features: ["2 bedrooms", "Open-plan lounge", "Kitchenette", "Smart TVs", "Air-conditioning"],
+    image: img("open-lounge"),
+    gallery: [img("lounge-chandelier"), img("bedroom-panelled")],
   },
 ];
 
 /* ---------------------------------------------------------------------
    4. Inside the apartment
+   (No bathroom photo yet, so the 4th room is the workspace. Swap it back
+   to "Bathroom" once the photoshoot is done.)
    --------------------------------------------------------------------- */
 export const insideIntro = { eyebrow: "Inside the apartment" };
 
@@ -200,26 +190,26 @@ export const rooms = [
   {
     name: "Living",
     title: "Room to\nexhale",
-    body: "Deep sofas, soft light and windows onto the trees of GRA. A living room made for slow mornings and long evenings.",
-    image: ph("1616486338812-3dadae4b4ace"),
+    body: "Deep sofas, a soft chandelier glow and a big screen. A living room made for slow mornings and long evenings.",
+    image: img("lounge-chandelier"),
   },
   {
     name: "Kitchen",
     title: "Cook like\nyou're home",
-    body: "A full kitchen with an oven, gas hob, fridge-freezer and everything you need, from a proper knife to a good kettle.",
-    image: ph("1556911220-bff31c812dba"),
+    body: "A kitchenette with a fridge and everything you need for breakfast in, a quick lunch or a late snack.", // ⚠ CONFIRM
+    image: img("studio"),
   },
   {
     name: "Bedroom",
     title: "Sleep,\nproperly",
-    body: "Hotel-grade mattresses, crisp linen changed for you, blackout curtains and quiet air-conditioning.",
-    image: ph("1616594039964-ae9021a400a0"),
+    body: "Hotel-grade beds, crisp linen changed for you, heavy curtains and quiet air-conditioning.",
+    image: img("bedroom-warm"),
   },
   {
-    name: "Bathroom",
-    title: "Hot water,\nalways",
-    body: "Rain showers with steady pressure, fluffy towels and quality toiletries, refreshed every day.",
-    image: ph("1552321554-5fefe8c9ef14"),
+    name: "Workspace",
+    title: "Work,\nundisturbed",
+    body: "A proper desk, a comfortable chair, fast Wi-Fi and power that stays on through every call.",
+    image: img("workspace"),
   },
 ];
 
@@ -280,16 +270,18 @@ export const galleryIntro = {
 };
 
 export const gallery: GalleryItem[] = [
-  { type: "image", src: ph("1600210492486-724fe5c67fb0"), title: "Living room" },
-  { type: "image", src: ph("1616594039964-ae9021a400a0"), title: "Main bedroom" },
-  { type: "image", src: ph("1556911220-bff31c812dba"), title: "Kitchen" },
-  { type: "image", src: ph("1600596542815-ffad4c1539a9"), title: "Arrival" },
-  { type: "image", src: ph("1552321554-5fefe8c9ef14"), title: "Bathroom" },
-  { type: "image", src: ph("1618221195710-dd6b41faaea6"), title: "Lounge" },
-  { type: "image", src: ph("1582719478250-c89cae4dc85b"), title: "Guest bedroom" },
-  { type: "image", src: ph("1600566753086-00f18fb6b3ea"), title: "Dining" },
-  { type: "image", src: ph("1502672260266-1c1ef2d93688"), title: "Studio" },
-  { type: "image", src: ph("1493809842364-78817add7ffb"), title: "Reading corner" },
+  { type: "image", src: img("lounge-chandelier"), title: "The lounge" },
+  { type: "image", src: img("one-bed-suite"), title: "One-bedroom suite" },
+  { type: "image", src: img("pool"), title: "The pool" }, // ⚠ CONFIRM apartment guests can use it
+  { type: "image", src: img("bedroom-panelled"), title: "Bedroom" },
+  { type: "image", src: img("suite-lounge"), title: "Suite sitting area" },
+  { type: "image", src: img("restaurant"), title: "Restaurant" }, // ⚠ CONFIRM
+  { type: "image", src: img("open-lounge"), title: "Open-plan lounge" },
+  { type: "image", src: img("bedroom-warm"), title: "Bedroom" },
+  { type: "image", src: img("bar"), title: "The bar" }, // ⚠ CONFIRM
+  { type: "image", src: img("studio"), title: "The Studio" },
+  { type: "image", src: img("workspace"), title: "Workspace" },
+  { type: "image", src: img("building-front"), title: "Elicris Place" },
   // { type: "video", src: "/images/walkthrough.mp4", poster: "/images/walkthrough.jpg", title: "Walkthrough" },
 ];
 
@@ -321,7 +313,7 @@ export const booking = {
   title: "Come home\nto GRA",
   body: "Choose your dates and we'll confirm availability on WhatsApp, usually within minutes.",
   maxGuests: 8,
-  image: ph("1505693416388-ac5ce068fe85"),
+  image: img("bedroom-panelled"),
 };
 
 /* ---------------------------------------------------------------------

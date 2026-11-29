@@ -38,23 +38,27 @@ export function Preloader() {
 
       if (prefersReducedMotion()) {
         gsap.set(q("[data-draw]"), { opacity: 1 });
+        gsap.set(q("[data-fill]"), { fillOpacity: 1 });
         counterEl.textContent = "100";
         gsap.to(root.current, { autoAlpha: 0, duration: 0.5, delay: 0.4, onComplete: finish });
         return unlock;
       }
 
       // Prepare each stroke so it can be "drawn" by animating its dash offset.
-      const paths = q<SVGPathElement>("[data-draw]");
+      const paths = q<SVGGeometryElement>("[data-draw]");
       paths.forEach((p) => {
         const len = p.getTotalLength();
         gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
       });
+      gsap.set(q("[data-fill]"), { fillOpacity: 0 });
 
       const fontsReady = document.fonts?.ready ?? Promise.resolve();
       const tl = gsap.timeline({ paused: true, onComplete: finish });
 
       tl.from(q("[data-fade]"), { autoAlpha: 0, y: 12, duration: 1, stagger: 0.12, ease: "power2.out" }, 0)
-        .to(paths, { strokeDashoffset: 0, duration: 2.2, stagger: 0.14, ease: "power2.inOut" }, 0.1)
+        .to(paths, { strokeDashoffset: 0, duration: 2.0, stagger: 0.14, ease: "power2.inOut" }, 0.1)
+        // …then the "e" fills in with gold.
+        .to(q("[data-fill]"), { fillOpacity: 1, duration: 0.9, ease: "power2.out" }, 1.7)
         .to(
           counter,
           {
@@ -102,7 +106,7 @@ export function Preloader() {
 
       <div className="relative flex flex-col items-center">
         <div data-mark>
-          <Monogram className="h-28 w-24 text-brass sm:h-36 sm:w-32" strokeWidth={0.9} />
+          <Monogram className="h-28 w-28 text-brass sm:h-36 sm:w-36" strokeWidth={0.6} />
         </div>
         <p data-fade className="eyebrow mt-8 text-center text-ivory-dim">
           {brand.name} <span className="text-brass">·</span> {brand.area}

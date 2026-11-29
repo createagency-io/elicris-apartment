@@ -216,8 +216,8 @@ export function Neighbourhood() {
                 <span className="mb-2 rounded-full border border-brass/50 bg-espresso/80 px-3 py-1 text-[0.6rem] tracking-[0.2em] whitespace-nowrap text-brass-light uppercase backdrop-blur-sm">
                   {neighbourhood.home.label}
                 </span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brass shadow-[0_0_40px_rgba(220,189,132,0.55)]">
-                  <Monogram className="h-7 w-6 text-espresso" strokeWidth={2.4} />
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-terracotta shadow-[0_0_40px_rgba(220,189,132,0.55)] ring-2 ring-cream">
+                  <Monogram className="h-9 w-9 text-cream" ring={false} strokeWidth={0} />
                 </span>
                 <span className="h-10 w-px bg-gradient-to-b from-brass to-transparent" />
               </div>

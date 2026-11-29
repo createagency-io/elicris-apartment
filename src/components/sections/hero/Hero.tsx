@@ -180,7 +180,7 @@ export function Hero({ frames = hero.frames }: HeroProps) {
               <div data-street-img className="absolute inset-0 will-change-transform">
                 <SafeImage src={hero.scenes.street} alt={`Elicris Apartment, ${brand.area}`} fill preload sizes="100vw" quality={75} className="object-cover" />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-b from-espresso/60 via-espresso/25 to-espresso/75" />
+              <div className="absolute inset-0 bg-gradient-to-b from-espresso/70 via-espresso/45 to-espresso/80" />
             </div>
 
             {/* ---------- LAYER 2: front door (inside an arch-shaped mask) ---------- */}

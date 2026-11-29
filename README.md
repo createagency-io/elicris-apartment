@@ -67,14 +67,22 @@ Search that file for `⚠ CONFIRM`. Each match is a placeholder the client must 
 
 ### Swap in the client's photos
 
-1. Put the photos in `public/images/` (e.g. `public/images/living-room.jpg`).
-2. In `src/data/site.ts`, replace a placeholder such as `ph("1600210492486-724fe5c67fb0")`
-   with the path `"/images/living-room.jpg"`.
-3. Once no `ph(...)` placeholders are left, you can delete the `ph` helper and the
-   `images.unsplash.com` entry in `next.config.ts`.
+The site currently uses the client's photos from their old website (elicrishotels.com),
+in `public/images/elicris/`. They are small (about 600px wide), so they're a stand-in
+until the new photoshoot.
 
-Tips: landscape photos about 2400px wide, **compressed to under ~400 KB** (GitHub Pages can't shrink them for you; use https://squoosh.app). The full list of photos and graphics we need is in [ASSETS.md](ASSETS.md).
+1. Compress the new photo (https://squoosh.app, WebP, under ~400 KB) and put it in `public/images/`.
+2. In `src/data/site.ts`, replace e.g. `img("lounge-chandelier")` with `"/images/living-room.webp"`.
+
 If any photo fails to load, a branded fallback (`public/images/placeholder.svg`) is shown instead.
+The full list of photos and graphics we need is in [ASSETS.md](ASSETS.md).
+
+### Logo, icon and link preview
+
+- `src/components/ui/Monogram.tsx` holds the Elicris "e", traced from the old site's logo.
+  Paste the official SVG path in when the client sends it.
+- `src/app/icon.png` + `apple-icon.png`: browser tab / phone home-screen icons.
+- `src/app/opengraph-image.jpg`: the 1200×630 picture shown when the link is shared.
 
 ### Add a video to the gallery
 
