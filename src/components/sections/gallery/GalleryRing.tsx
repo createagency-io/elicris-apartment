@@ -5,7 +5,8 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
 import type { GalleryItem } from "@/data/site";
-import { optimisedSrc } from "@/lib/format";
+import { textureSrc } from "@/lib/format";
+import { withBase } from "@/lib/paths";
 
 /** Written by the section (scroll + drag); the ring eases toward `target` every frame. */
 export type RingMotion = { target: number };
@@ -89,7 +90,7 @@ function useItemTexture(item: GalleryItem) {
 
     if (item.type === "video") {
       video = document.createElement("video");
-      Object.assign(video, { src: item.src, muted: true, loop: true, playsInline: true, crossOrigin: "anonymous" });
+      Object.assign(video, { src: withBase(item.src), muted: true, loop: true, playsInline: true, crossOrigin: "anonymous" });
       video.setAttribute("playsinline", "");
       video.addEventListener(
         "loadeddata",
@@ -107,7 +108,7 @@ function useItemTexture(item: GalleryItem) {
     } else {
       const width = window.innerWidth < 768 ? 828 : 1200;
       new THREE.TextureLoader().load(
-        optimisedSrc(item.src, width, 75),
+        textureSrc(item.src, width, 75),
         (t) => {
           if (disposed) return t.dispose();
           t.colorSpace = THREE.SRGBColorSpace;

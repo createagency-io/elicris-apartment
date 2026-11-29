@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import { gallery, galleryIntro } from "@/data/site";
 import { SafeImage } from "@/components/ui/SafeImage";
+import { withBase } from "@/lib/paths";
 import type { RingMotion } from "./GalleryRing";
 
 // three.js is heavy, so it's only downloaded when this section is near.
@@ -158,7 +159,7 @@ export function Gallery() {
           {gallery.map((item, i) => (
             <figure key={i} className="relative aspect-[3/2] w-[80vw] shrink-0 snap-center overflow-hidden sm:w-[45vw]">
               {item.type === "video" ? (
-                <video src={item.src} poster={item.poster} muted loop playsInline controls className="h-full w-full object-cover" />
+                <video src={withBase(item.src)} poster={withBase(item.poster)} muted loop playsInline controls className="h-full w-full object-cover" />
               ) : (
                 <SafeImage src={item.src} alt={item.title} fill sizes="(min-width:640px) 45vw, 80vw" className="object-cover" />
               )}

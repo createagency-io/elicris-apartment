@@ -23,11 +23,33 @@ Open http://localhost:3000. Use your browser's device toolbar to check the phone
 
 Other commands:
 
-| Command         | What it does                                   |
-| --------------- | ---------------------------------------------- |
-| `npm run build` | Production build (run before deploying)        |
-| `npm start`     | Serve the production build locally             |
-| `npm run lint`  | Check the code for mistakes                    |
+| Command         | What it does                                                  |
+| --------------- | ------------------------------------------------------------- |
+| `npm run build` | Builds the finished site into the `out/` folder               |
+| `npm run lint`  | Checks the code for mistakes                                  |
+
+---
+
+## Hosting: GitHub Pages
+
+The site is published automatically by GitHub Actions (`.github/workflows/deploy.yml`)
+every time you push to `main`.
+
+**One-time setup:** on GitHub open the repo → **Settings → Pages** → under *Build and deployment*,
+set **Source** to **GitHub Actions**. After the next push the site is live at
+https://createagency-io.github.io/elicris-apartment/ (watch progress in the **Actions** tab).
+
+Things to know:
+
+- GitHub Pages only hosts plain files, so the site is built as a **static export**
+  (`output: "export"` in `next.config.ts`). There is no server: images are **not** resized
+  automatically, so compress photos before adding them (see [ASSETS.md](ASSETS.md)).
+- On github.io the site lives in the `/elicris-apartment/` sub-folder. The workflow handles
+  this (`NEXT_PUBLIC_BASE_PATH`), and `SafeImage` / `withBase()` add the prefix to local files.
+  Always write photo paths as `/images/...` and never include the folder yourself.
+- **Custom domain:** Settings → Pages → *Custom domain*, then add the DNS records GitHub shows.
+  The sub-folder disappears automatically on the next deploy.
+- GitHub Pages on a **private** repo needs a paid GitHub plan. On the free plan the repo must be public.
 
 ---
 
@@ -51,7 +73,7 @@ Search that file for `⚠ CONFIRM`. Each match is a placeholder the client must 
 3. Once no `ph(...)` placeholders are left, you can delete the `ph` helper and the
    `images.unsplash.com` entry in `next.config.ts`.
 
-Tips: landscape photos about 2400px wide. JPG is fine, because Next.js serves AVIF/WebP automatically.
+Tips: landscape photos about 2400px wide, **compressed to under ~400 KB** (GitHub Pages can't shrink them for you; use https://squoosh.app). The full list of photos and graphics we need is in [ASSETS.md](ASSETS.md).
 If any photo fails to load, a branded fallback (`public/images/placeholder.svg`) is shown instead.
 
 ### Add a video to the gallery
@@ -127,9 +149,11 @@ src/
 
 ## Notes for the developer taking over (Jonathan)
 
-- **Deploy:** built for [Vercel](https://vercel.com) (import the repo, no settings needed). The page is
-  fully static. Image optimisation (`/_next/image`) needs a Node host such as Vercel. The gallery textures go
-  through it too, so a pure static export (`output: "export"`) would need changes.
+- **Deploy:** GitHub Pages via Actions (see "Hosting" above). The build is a static export, so
+  server-only Next features (image optimisation, `cacheComponents`, route handlers, server actions)
+  are off. `next/image` uses a custom loader (`src/lib/image-loader.ts`) that sends Unsplash URLs to
+  Unsplash's own resizer; local images are served unoptimized. If you ever move to Vercel, you can
+  remove `output`, `basePath` and the custom loader to get Next's built-in image optimisation back.
 - **Booking** has no backend. `Booking.tsx` builds a `wa.me` link with a prefilled message.
 - **Animation conventions:** every animated component uses `useGSAP` with `gsap.matchMedia()`, so
   everything is cleaned up on unmount and `prefers-reduced-motion` users get static layouts

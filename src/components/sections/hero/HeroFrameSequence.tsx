@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import { ScrollTrigger } from "@/lib/gsap";
+import { withBase } from "@/lib/paths";
 
 export type FrameConfig = { count: number; path: (index: number) => string };
 
@@ -61,7 +62,7 @@ export function HeroFrameSequence({
       const img = new Image();
       img.decoding = "async";
       if (i === 0) img.onload = () => draw(0);
-      img.src = frames.path(i + 1);
+      img.src = withBase(frames.path(i + 1));
       images.push(img);
     }
 

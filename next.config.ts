@@ -1,8 +1,19 @@
 import type { NextConfig } from "next";
 
+/**
+ * Hosting: GitHub Pages (static files only, no server).
+ * `npm run build` writes the finished site to the /out folder, and the
+ * workflow in .github/workflows/deploy.yml publishes it on every push to main.
+ *
+ * NEXT_PUBLIC_BASE_PATH is set by that workflow ("/elicris-apartment" on
+ * github.io, empty once a custom domain is connected). Leave it unset locally.
+ */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined;
+
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  basePath,
+  // (cacheComponents / partialPrefetching are server features: not available in a static export.)
   turbopack: {
     rules: {
       "*.css": {
@@ -12,13 +23,11 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    // Serve modern, compressed formats (AVIF first, WebP as fallback).
-    formats: ["image/avif", "image/webp"],
-    // Next 16 requires an explicit list of allowed quality values.
+    // Static hosting can't resize images, so a small custom loader asks
+    // Unsplash (the placeholder photos) to do it instead.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
     qualities: [60, 75, 85],
-    // Placeholder photos come from Unsplash. Once the client's photos are in
-    // /public/images this entry can be removed.
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
 };
 
