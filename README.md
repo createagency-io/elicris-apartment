@@ -162,6 +162,7 @@ A full reservation and payment system is being built in phases on **Supabase**
 
 - Plan and decisions: [docs/booking-system/01-architecture-assessment.md](docs/booking-system/01-architecture-assessment.md)
 - Database and API (Phase 2): [docs/booking-system/02-phase-2-backend.md](docs/booking-system/02-phase-2-backend.md)
+- Booking pages (Phase 3) and Cloudflare Pages settings: [docs/booking-system/03-phase-3-booking-ui.md](docs/booking-system/03-phase-3-booking-ui.md)
 - Code: `supabase/migrations` (database), `supabase/functions` (API), `tests/db` (tests)
 - Run all tests: `npm test` (needs a local PostgreSQL; see the Phase 2 doc)
 
