@@ -44,7 +44,7 @@ export function Statement() {
   );
 
   return (
-    <section ref={root} aria-label={statement.eyebrow} className="theme-light relative bg-espresso">
+    <section ref={root} aria-label={statement.eyebrow} className="relative bg-espresso">
       <div data-stage className="relative h-[220svh] motion-reduce:h-auto">
         <div className="sticky top-0 flex min-h-svh flex-col items-center justify-center px-6 py-24 text-center sm:px-10">
           <p className="eyebrow mb-10">{statement.eyebrow}</p>

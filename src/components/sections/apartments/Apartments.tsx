@@ -133,7 +133,7 @@ export function Apartments() {
   }, [open]);
 
   return (
-    <section ref={root} id="apartments" aria-label="The apartments" className="theme-light relative overflow-hidden bg-espresso">
+    <section ref={root} id="apartments" aria-label="The apartments" className="relative overflow-hidden bg-espresso">
       <div className="flex min-h-svh flex-col justify-center py-24 motion-reduce:min-h-0">
         <div
           data-track

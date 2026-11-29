@@ -74,7 +74,7 @@ export function ApartmentDetail({
       role="dialog"
       aria-modal="true"
       aria-label={a.name}
-      className="theme-light fixed inset-0 z-[70] bg-espresso"
+      className="fixed inset-0 z-[70] bg-espresso"
       style={{ clipPath: "inset(50% 50% 50% 50%)" }}
     >
       <div className="grid h-full grid-rows-[42svh_1fr] md:grid-cols-[1.15fr_1fr] md:grid-rows-1">

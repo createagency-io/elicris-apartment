@@ -73,7 +73,7 @@ export function Booking() {
   const label = "eyebrow !text-[0.6rem] !text-stone";
 
   return (
-    <section id="book" aria-label={booking.eyebrow} className="theme-light relative overflow-hidden bg-espresso px-5 py-28 sm:px-10 md:py-40">
+    <section id="book" aria-label={booking.eyebrow} className="relative overflow-hidden bg-espresso px-5 py-28 sm:px-10 md:py-40">
       <div className="absolute inset-0">
         <SafeImage src={booking.image} alt="" fill sizes="100vw" quality={60} className="object-cover opacity-35" />
         <div className="absolute inset-0 bg-gradient-to-b from-espresso via-espresso/70 to-espresso" />

@@ -45,7 +45,7 @@ function Row({ items, reverse, duration }: { items: typeof reviews; reverse?: bo
 export function Reviews() {
   const half = Math.ceil(reviews.length / 2);
   return (
-    <section aria-label={reviewsIntro.title} className="theme-light theme-cream relative overflow-hidden py-28 md:py-40">
+    <section aria-label={reviewsIntro.title} className="theme-light relative overflow-hidden py-28 md:py-40">
       <div className="mb-14 flex flex-col gap-4 px-5 sm:px-10 md:mb-20 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="eyebrow">{reviewsIntro.eyebrow}</p>

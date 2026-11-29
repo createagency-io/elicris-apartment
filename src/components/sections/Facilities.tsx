@@ -85,7 +85,7 @@ export function Facilities() {
   );
 
   return (
-    <section ref={root} id="facilities" aria-label={facilitiesIntro.eyebrow} className="theme-light theme-cream relative overflow-hidden px-5 py-28 sm:px-10 md:py-40">
+    <section ref={root} id="facilities" aria-label={facilitiesIntro.eyebrow} className="theme-light relative overflow-hidden px-5 py-28 sm:px-10 md:py-40">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 md:grid-cols-2 md:items-end">
           <div>

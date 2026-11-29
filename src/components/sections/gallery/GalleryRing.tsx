@@ -56,10 +56,9 @@ const fragment = /* glsl */ `
       1.0
     );
 
-    // soft vignette; planes that face away fade out (works on light or dark backgrounds)
+    // soft vignette + dim the planes that face away
     float v = smoothstep(0.85, 0.25, length(vUv - 0.5));
-    color.rgb *= mix(0.82, 1.0, v) * mix(0.9, 1.0, uDim);
-    color.a = uDim;
+    color.rgb *= mix(0.75, 1.0, v) * uDim;
     gl_FragColor = color;
     #include <colorspace_fragment>
   }
@@ -171,13 +170,13 @@ function RingPlane({
     m.uniforms.uVelocity.value = live.current.velocity;
     // Brightest when facing the camera.
     const facing = Math.cos(angle - live.current.angle);
-    m.uniforms.uDim.value = THREE.MathUtils.lerp(0.12, 1, THREE.MathUtils.smoothstep(facing, 0.2, 1));
+    m.uniforms.uDim.value = THREE.MathUtils.lerp(0.25, 1, THREE.MathUtils.smoothstep(facing, 0.2, 1));
   });
 
   return (
     <mesh position={[Math.sin(angle) * radius, 0, Math.cos(angle) * radius]} rotation={[0, angle, 0]} visible={Boolean(tex)}>
       <planeGeometry args={[PLANE_W, PLANE_H, SEGMENTS, 8]} />
-      <shaderMaterial ref={material} vertexShader={vertex} fragmentShader={fragment} uniforms={uniforms} transparent />
+      <shaderMaterial ref={material} vertexShader={vertex} fragmentShader={fragment} uniforms={uniforms} />
     </mesh>
   );
 }
