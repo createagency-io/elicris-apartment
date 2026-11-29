@@ -1,26 +1,196 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   Design tokens. Every colour and font in the site comes from here,
+   so the palette can be retuned in one place.
+   Usage in Tailwind: bg-espresso, text-ivory, border-brass, font-serif…
+   ------------------------------------------------------------------ */
+@theme {
+  --color-espresso: #0e0a07;
+  --color-espresso-2: #16100b;
+  --color-umber: #241a12;
+  --color-ivory: #f3ece0;
+  --color-ivory-dim: #cdc3b3;
+  --color-stone: #8a7f71;
+  --color-smoke: #4a4038;
+  --color-brass: #b8955b;
+  --color-brass-light: #dcbd84;
+
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --ease-lux: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    background: var(--color-espresso);
+    color: var(--color-ivory);
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-espresso);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-espresso);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-brass-light);
+    outline-offset: 4px;
+  }
+
+  /* Used by the preloader, menu and apartment detail to freeze the page. */
+  html.scroll-locked,
+  html.scroll-locked body {
+    overflow: hidden;
+  }
+
+  input[type="date"] {
+    color-scheme: dark;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Small uppercase label above headings. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-brass-light);
+  }
+
+  /* Thin, elegant serif capitals for big headlines. */
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+  }
+
+  /* Gold pill button. */
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    background: var(--color-brass);
+    color: var(--color-espresso);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 0.95rem 1.6rem;
+    transition:
+      background-color 0.5s var(--ease-out-lux),
+      transform 0.5s var(--ease-out-lux);
+  }
+  .btn-gold:hover {
+    background: var(--color-brass-light);
+  }
+
+  /* Outline button. */
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--color-ivory) 35%, transparent);
+    color: var(--color-ivory);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 0.95rem 1.6rem;
+    transition:
+      border-color 0.5s var(--ease-out-lux),
+      background-color 0.5s var(--ease-out-lux);
+  }
+  .btn-line:hover {
+    border-color: var(--color-brass-light);
+    background: color-mix(in oklab, var(--color-ivory) 6%, transparent);
+  }
+
+  /* Hairline gold rule. */
+  .rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-brass) 20%,
+      var(--color-brass) 80%,
+      transparent
+    );
+    opacity: 0.6;
+  }
+}
+
+/* Very subtle film grain over the whole site. Static image = no runtime cost. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Review marquee (pure CSS so it costs nothing on the main thread). */
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 80s) linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hero scroll cue: a gold drip falling down a hairline. */
+@keyframes scrollcue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
 }
