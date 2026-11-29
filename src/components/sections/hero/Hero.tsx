@@ -7,6 +7,7 @@ import { scrollToTarget } from "@/lib/scroll";
 import { lines } from "@/lib/format";
 import { brand, hero } from "@/data/site";
 import { SafeImage } from "@/components/ui/SafeImage";
+import { withBase } from "@/lib/paths";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { HeroFrameSequence, type FrameConfig } from "./HeroFrameSequence";
 
@@ -34,6 +35,23 @@ type HeroProps = {
  */
 export function Hero({ frames = hero.frames }: HeroProps) {
   const section = useRef<HTMLElement>(null);
+  const tourVideo = useRef<HTMLVideoElement>(null);
+
+  // Start downloading the walkthrough shortly before it's revealed; play it
+  // only while it's on screen (after the doors open), pause otherwise.
+  const syncTour = (progress: number, active: boolean) => {
+    const v = tourVideo.current;
+    if (!v) return;
+    if (progress > 0.45 && v.preload !== "auto") {
+      v.preload = "auto";
+      v.load();
+    }
+    if (active && progress > 0.64) {
+      if (v.paused) v.play().catch(() => {});
+    } else if (!v.paused) {
+      v.pause();
+    }
+  };
   const useFrames = Boolean(frames);
 
   useGSAP(
@@ -63,6 +81,7 @@ export function Hero({ frames = hero.frames }: HeroProps) {
           gsap.set(q("[data-living-img]"), { scale: 1 });
           gsap.set(q("[data-living-shade]"), { opacity: 0.35 });
           gsap.set(q("[data-warm], [data-glow]"), { opacity: 1 });
+          gsap.set(q("[data-tour]"), { autoAlpha: 1 });
           gsap.set(q("[data-line]"), { y: 0, yPercent: 0 });
           gsap.set(q("[data-cta], [data-final-eyebrow]"), { autoAlpha: 1, y: 0 });
           return;
@@ -84,6 +103,9 @@ export function Hero({ frames = hero.frames }: HeroProps) {
             start: "top top",
             end: "bottom bottom",
             scrub: isMobile ? 0.6 : 1,
+            onUpdate: (self) => syncTour(self.progress, self.isActive),
+            onLeave: () => syncTour(1, false),
+            onLeaveBack: () => syncTour(0, false),
           },
         });
 
@@ -122,6 +144,9 @@ export function Hero({ frames = hero.frames }: HeroProps) {
           .fromTo(q("[data-warm]"), { opacity: 0 }, { opacity: 1, duration: 0.18 }, 0.76)
           .fromTo(q("[data-glow]"), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2 }, 0.76)
           .to(q("[data-living-img]"), { scale: 1, duration: 0.2 }, 0.8)
+          .fromTo(q("[data-tour]"),
+            { autoAlpha: 0, y: isMobile ? 0 : 90, scale: isMobile ? 1.08 : 0.97 },
+            { autoAlpha: 1, y: 0, scale: 1, duration: 0.16, ease: "power2.out" }, 0.66)
 
           // Final headline and buttons.
           .fromTo(q("[data-final-eyebrow]"), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.06 }, 0.82)
@@ -158,6 +183,26 @@ export function Hero({ frames = hero.frames }: HeroProps) {
           ) : (
             <div data-living-img className="absolute inset-0 will-change-transform" style={{ transform: "scale(1.32)" }}>
               <SafeImage src={hero.scenes.living} alt="The living room at Elicris Apartment" fill loading="eager" sizes="100vw" quality={75} className="object-cover" />
+            </div>
+          )}
+          {/* Walkthrough video: full screen on phones, an arched window on desktop */}
+          {hero.tour && (
+            <div
+              data-tour
+              className="invisible absolute inset-0 overflow-hidden opacity-0 md:inset-x-0 md:top-[9svh] md:bottom-auto md:mx-auto md:h-[82svh] md:w-[calc(82svh*0.5625)] md:rounded-t-[999px] md:border md:border-brass-light/50 md:shadow-[0_30px_120px_-20px_rgba(0,0,0,0.9)]"
+            >
+              <video
+                ref={tourVideo}
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster={withBase(hero.tour.poster)}
+                aria-label="A walk through the apartment"
+                className="h-full w-full object-cover"
+              >
+                <source src={withBase(hero.tour.src)} type="video/mp4" />
+              </video>
             </div>
           )}
           <div data-living-shade className="absolute inset-0 bg-espresso" style={{ opacity: frames ? 0.3 : 0.82 }} />

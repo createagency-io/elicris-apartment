@@ -34,7 +34,7 @@ export const brand = {
   area: "Ikeja GRA",
   city: "Lagos",
   address: "86 Oduduwa Crescent, Ikeja GRA, Lagos, Nigeria",
-  // ⚠ CONFIRM: elicrishotels.com lists +234 916 714 0000. Which number takes bookings?
+  // Official booking number (calls + WhatsApp), confirmed by the agency.
   phoneDisplay: "+234 805 555 0061",
   phoneHref: "tel:+2348055550061",
   /** Digits only, international format, no "+". Used for wa.me links. */
@@ -80,6 +80,13 @@ export const hero = {
   },
 
   /**
+   * Walkthrough video that starts playing once you're through the front
+   * doors (full screen on phones, inside an arched window on desktop).
+   * Short, silent, under ~2MB. Set to null to use the photo only.
+   */
+  tour: { src: "/images/elicris/hero-tour.mp4", poster: img("hero-tour") } as null | { src: string; poster: string },
+
+  /**
    * FUTURE UPGRADE: real filmed walk-in.
    * Export 120–150 frames from the walk-in video (see README) into
    * /public/images/arrival/ as frame-001.webp … frame-150.webp, then set:
@@ -100,6 +107,8 @@ export const statement = {
   text: "Quiet streets. Full-time power. Everything handled, so you just live.",
   /** Words shown in gold italic. Must match words in `text` exactly. */
   emphasis: ["power.", "live."],
+  /** Photo behind the sentence (heavily darkened). */
+  background: img("green-lounge"),
 };
 
 /* ---------------------------------------------------------------------

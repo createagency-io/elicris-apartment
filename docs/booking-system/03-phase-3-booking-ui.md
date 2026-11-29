@@ -39,10 +39,11 @@ automatically while a payment is being verified. Payment options are added in Ph
 - Floating WhatsApp button unchanged
 
 ### Media
-The client's new photoshoot and walkthrough video are used in the hero walk-in (front door,
-lounge), Inside, the gallery (photos + four short silent clips that only play while facing the
-viewer) and the menu. ⚠ Which apartment type each photo shows is still to be confirmed, so they
-are not used on specific apartment cards yet.
+The client's new photoshoot and walkthrough video are used as homepage imagery: the hero walk-in
+(front door, lounge) ends with the walkthrough video playing (full screen on phones, in an arched
+window on desktop; it loads just before it's revealed and pauses off-screen), the statement
+background, Inside, the gallery (photos + four short silent clips that only play while facing the
+viewer) and the menu. They are deliberately not tied to specific apartment types for the demo.
 
 ### Files
 `src/app/book/page.tsx`, `src/app/booking/page.tsx`, `src/components/booking/*`,
@@ -99,7 +100,7 @@ removed. Note: Cloudflare Pages serves `/book` from `book.html` automatically.
 - The booking API isn't deployed yet. Payment functions won't be deployed until secrets are
   configured through Supabase secrets (never in chat or code).
 - Bathroom photo still missing; photo-to-apartment-type mapping unconfirmed.
-- Phone number conflict (+234 805 555 0061 vs +234 916 714 0000) still open.
+- Official booking number confirmed: +234 805 555 0061 (calls and WhatsApp).
 
 ## 6. Decisions needed from the business owner
 1. After inspection: Option A or B (section 3).
