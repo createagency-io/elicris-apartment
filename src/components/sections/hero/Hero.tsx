@@ -211,7 +211,7 @@ export function Hero({ frames = hero.frames }: HeroProps) {
             {/* The golden archway outline (the Elicris monogram's doorway). */}
             <div
               data-arch
-              className="pointer-events-none absolute top-[30%] right-[22%] bottom-[16%] left-[22%] rounded-t-[40vw] border border-b-0 border-brass-light/80 opacity-0 shadow-[0_0_60px_rgba(220,189,132,0.25)] md:top-[26%] md:right-[38%] md:bottom-[14%] md:left-[38%] md:rounded-t-[20vw]"
+              className="pointer-events-none absolute top-[30%] right-[22%] bottom-[16%] left-[22%] rounded-t-[40vw] border border-b-0 border-brass-light/80 opacity-0 shadow-[0_0_60px_rgba(217,170,118,0.25)] md:top-[26%] md:right-[38%] md:bottom-[14%] md:left-[38%] md:rounded-t-[20vw]"
             />
 
             {/* ---------- LAYER 0 (front): the gate ---------- */}
@@ -226,12 +226,12 @@ export function Hero({ frames = hero.frames }: HeroProps) {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "repeating-linear-gradient(90deg, transparent 0 calc(min(9vw,64px) - 5px), rgba(220,189,132,0.35) calc(min(9vw,64px) - 5px) calc(min(9vw,64px) - 4px), #0b0805 calc(min(9vw,64px) - 4px) min(9vw,64px))",
+                        "repeating-linear-gradient(90deg, transparent 0 calc(min(9vw,64px) - 5px), rgba(217,170,118,0.35) calc(min(9vw,64px) - 5px) calc(min(9vw,64px) - 4px), #140904 calc(min(9vw,64px) - 4px) min(9vw,64px))",
                     }}
                   />
-                  <div className="absolute inset-x-0 top-[14%] h-[6px] bg-[#0b0805] shadow-[0_1px_0_rgba(220,189,132,0.35)]" />
-                  <div className="absolute inset-x-0 bottom-[10%] h-[6px] bg-[#0b0805] shadow-[0_-1px_0_rgba(220,189,132,0.35)]" />
-                  <div className={`absolute inset-y-0 w-[10px] bg-[#0b0805] ${side === "left" ? "right-0" : "left-0"}`} />
+                  <div className="absolute inset-x-0 top-[14%] h-[6px] bg-[#140904] shadow-[0_1px_0_rgba(217,170,118,0.35)]" />
+                  <div className="absolute inset-x-0 bottom-[10%] h-[6px] bg-[#140904] shadow-[0_-1px_0_rgba(217,170,118,0.35)]" />
+                  <div className={`absolute inset-y-0 w-[10px] bg-[#140904] ${side === "left" ? "right-0" : "left-0"}`} />
                 </div>
               ))}
             </div>
@@ -239,7 +239,7 @@ export function Hero({ frames = hero.frames }: HeroProps) {
         )}
 
         {/* Edge shading keeps text readable over any photo */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_45%,transparent_40%,rgba(14,10,7,0.75)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_45%,transparent_40%,rgba(26,13,5,0.75)_100%)]" />
 
         {/* ---------- TEXT: opening ---------- */}
         <div data-intro className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">

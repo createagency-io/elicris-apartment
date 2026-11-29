@@ -2,7 +2,7 @@ import { reviews, reviewsIntro } from "@/data/site";
 
 function Stars({ rating }: { rating: number }) {
   return (
-    <div className="flex gap-1 text-brass" aria-label={`${rating} out of 5 stars`}>
+    <div className="flex gap-1 text-caramel" aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }, (_, i) => (
         <svg key={i} viewBox="0 0 20 20" className="h-3.5 w-3.5" fill={i < rating ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1" aria-hidden="true">
           <path d="m10 1.8 2.5 5.3 5.7.7-4.2 4 1.1 5.7L10 14.7l-5.1 2.8L6 11.8l-4.2-4 5.7-.7z" />
@@ -25,11 +25,11 @@ function Row({ items, reverse, duration }: { items: typeof reviews; reverse?: bo
           <li
             key={i}
             aria-hidden={i >= items.length}
-            className="flex w-[78vw] shrink-0 flex-col justify-between gap-8 border border-ivory/10 bg-espresso-2 p-7 sm:w-[400px]"
+            className="flex w-[78vw] shrink-0 flex-col justify-between gap-8 border border-chocolate/15 bg-white/55 p-7 sm:w-[400px]"
           >
             <Stars rating={r.rating} />
-            <blockquote className="font-serif text-xl leading-snug text-ivory sm:text-2xl">“{r.text}”</blockquote>
-            <p className="eyebrow !text-stone">{r.author}</p>
+            <blockquote className="font-serif text-xl leading-snug text-ink sm:text-2xl">“{r.text}”</blockquote>
+            <p className="eyebrow !text-ink/60">{r.author}</p>
           </li>
         ))}
       </ul>
@@ -45,13 +45,13 @@ function Row({ items, reverse, duration }: { items: typeof reviews; reverse?: bo
 export function Reviews() {
   const half = Math.ceil(reviews.length / 2);
   return (
-    <section aria-label={reviewsIntro.title} className="relative overflow-hidden bg-espresso py-28 md:py-40">
+    <section aria-label={reviewsIntro.title} className="theme-light relative overflow-hidden py-28 md:py-40">
       <div className="mb-14 flex flex-col gap-4 px-5 sm:px-10 md:mb-20 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="eyebrow">{reviewsIntro.eyebrow}</p>
           <h2 className="display mt-5 text-[13vw] sm:text-7xl lg:text-8xl">{reviewsIntro.title}</h2>
         </div>
-        <p className="max-w-xs text-sm text-stone">{reviewsIntro.note}</p>
+        <p className="max-w-xs text-sm text-ink/60">{reviewsIntro.note}</p>
       </div>
       <div className="space-y-5">
         <Row items={reviews.slice(0, half)} duration="70s" />

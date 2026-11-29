@@ -85,37 +85,37 @@ export function Facilities() {
   );
 
   return (
-    <section ref={root} id="facilities" aria-label={facilitiesIntro.eyebrow} className="relative overflow-hidden bg-espresso px-5 py-28 sm:px-10 md:py-40">
+    <section ref={root} id="facilities" aria-label={facilitiesIntro.eyebrow} className="theme-light relative overflow-hidden px-5 py-28 sm:px-10 md:py-40">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 md:grid-cols-2 md:items-end">
           <div>
             <p data-fac-head className="eyebrow">{facilitiesIntro.eyebrow}</p>
             <h2 data-fac-head className="display mt-6 text-[15vw] sm:text-8xl lg:text-9xl">
               {lines(facilitiesIntro.title).map((l, i) => (
-                <span key={i} className={`block ${i === 1 ? "italic text-brass-light" : ""}`}>
+                <span key={i} className={`block ${i === 1 ? "italic text-caramel" : ""}`}>
                   {l}
                 </span>
               ))}
             </h2>
           </div>
-          <p data-fac-head className="max-w-sm leading-relaxed text-ivory-dim md:justify-self-end">
+          <p data-fac-head className="max-w-sm leading-relaxed text-ink/70 md:justify-self-end">
             Hotel-grade service behind a private front door. Everything below is included in every stay.
           </p>
         </div>
 
-        <ul data-grid className="mt-16 grid grid-cols-2 border-t border-l border-ivory/10 md:mt-24 lg:grid-cols-3" style={{ perspective: "1400px" }}>
+        <ul data-grid className="mt-16 grid grid-cols-2 border-t border-l border-ink/15 md:mt-24 lg:grid-cols-3" style={{ perspective: "1400px" }}>
           {facilities.map((f) => (
             <li
               key={f.title}
               data-fac
-              className="border-r border-b border-ivory/10 p-5 will-change-transform sm:p-10"
+              className="border-r border-b border-ink/15 p-5 will-change-transform sm:p-10"
               style={{ transformStyle: "preserve-3d" }}
             >
               <div data-fac-icon>
-                <FacilityIcon name={f.icon} className="h-11 w-11 text-brass sm:h-14 sm:w-14" />
+                <FacilityIcon name={f.icon} className="h-11 w-11 text-caramel sm:h-14 sm:w-14" />
               </div>
               <h3 className="mt-8 font-serif text-2xl leading-tight sm:mt-12 sm:text-3xl">{f.title}</h3>
-              <p className="mt-3 text-[0.8rem] leading-relaxed text-ivory-dim sm:text-sm">{f.body}</p>
+              <p className="mt-3 text-[0.8rem] leading-relaxed text-ink/70 sm:text-sm">{f.body}</p>
             </li>
           ))}
         </ul>

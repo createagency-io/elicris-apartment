@@ -7,18 +7,24 @@
    Usage in Tailwind: bg-espresso, text-ivory, border-brass, font-serif…
    ------------------------------------------------------------------ */
 @theme {
-  --color-espresso: #0e0a07;
-  --color-espresso-2: #16100b;
-  --color-umber: #241a12;
-  --color-ivory: #f3ece0;
-  --color-ivory-dim: #cdc3b3;
-  --color-stone: #8a7f71;
-  --color-smoke: #4a4038;
-  --color-brass: #b8955b;
-  --color-brass-light: #dcbd84;
-  /* From the Elicris logo */
-  --color-terracotta: #b05447;
-  --color-cream: #eadfc1;
+  /* Elicris brand palette, sampled from their Instagram graphics.
+     Names are kept from the first build, so "espresso" = deepest chocolate
+     (page background) and "brass" = caramel (buttons, accents). */
+  --color-espresso: #1a0d05;
+  --color-espresso-2: #231208;
+  --color-umber: #3b1e0b;
+  --color-ivory: #fbf1d8; /* Elicris cream */
+  --color-ivory-dim: #e2d2b5;
+  --color-stone: #a88d72;
+  --color-smoke: #5c4130;
+  --color-brass: #a8703f; /* Elicris caramel */
+  --color-brass-light: #d9aa76;
+  /* Straight from the brand */
+  --color-chocolate: #532a0d;
+  --color-ink: #331d13;
+  --color-caramel: #8c5c34;
+  --color-terracotta: #b05447; /* logo */
+  --color-cream: #eadfc1; /* logo */
 
   --font-serif: var(--font-cormorant), "Times New Roman", serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
@@ -137,6 +143,15 @@
     );
     opacity: 0.6;
   }
+}
+
+/* Cream sections (like Elicris's posts): chocolate text on cream. */
+.theme-light {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+}
+.theme-light .eyebrow {
+  color: var(--color-chocolate);
 }
 
 /* Very subtle film grain over the whole site. Static image = no runtime cost. */

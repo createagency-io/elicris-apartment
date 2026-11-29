@@ -17,6 +17,8 @@ export function Header() {
   const bar = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // True while the bar sits over a cream (.theme-light) section.
+  const [onLight, setOnLight] = useState(false);
 
   useGSAP(
     () => {
@@ -29,7 +31,17 @@ export function Header() {
   );
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const lightSections = Array.from(document.querySelectorAll<HTMLElement>(".theme-light"));
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      const y = 40; // middle of the bar
+      setOnLight(
+        lightSections.some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top <= y && r.bottom >= y;
+        }),
+      );
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -46,14 +58,14 @@ export function Header() {
     <>
       <header
         ref={bar}
-        className={`fixed inset-x-0 top-0 z-[60] transition-colors duration-700 ${open ? "text-espresso" : "text-ivory"}`}
+        className={`fixed inset-x-0 top-0 z-[60] transition-colors duration-700 ${open ? "text-espresso" : onLight ? "text-ink" : "text-ivory"}`}
       >
         {/* Soft fade behind the bar once the page has scrolled (no hard edge). */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-espresso/85 via-espresso/40 to-transparent transition-opacity duration-700 ${
-            scrolled && !open ? "opacity-100" : "opacity-0"
-          }`}
+          className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b to-transparent transition-opacity duration-700 ${
+            onLight ? "from-ivory/90 via-ivory/50" : "from-espresso/85 via-espresso/40"
+          } ${scrolled && !open ? "opacity-100" : "opacity-0"}`}
         />
         <div className="relative mx-auto flex h-16 items-center justify-between px-5 sm:h-20 sm:px-10">
           <a

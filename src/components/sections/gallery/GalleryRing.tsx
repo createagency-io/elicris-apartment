@@ -79,8 +79,8 @@ function useItemTexture(item: GalleryItem) {
       c.height = 40;
       const g = c.getContext("2d")!;
       const grad = g.createLinearGradient(0, 0, 64, 40);
-      grad.addColorStop(0, "#3a2a1c");
-      grad.addColorStop(1, "#0e0a07");
+      grad.addColorStop(0, "#3b1e0b");
+      grad.addColorStop(1, "#1a0d05");
       g.fillStyle = grad;
       g.fillRect(0, 0, 64, 40);
       texture = new THREE.CanvasTexture(c);

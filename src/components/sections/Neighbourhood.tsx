@@ -134,15 +134,15 @@ export function Neighbourhood() {
           <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
             <defs>
               <radialGradient id="map-fade" cx="50%" cy="55%" r="60%">
-                <stop offset="0" stopColor="#1d150e" />
-                <stop offset="1" stopColor="#0e0a07" />
+                <stop offset="0" stopColor="#2c160a" />
+                <stop offset="1" stopColor="#1a0d05" />
               </radialGradient>
               <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M40 0H0V40" fill="none" stroke="#f3ece0" strokeOpacity="0.035" />
+                <path d="M40 0H0V40" fill="none" stroke="#fbf1d8" strokeOpacity="0.035" />
               </pattern>
               <linearGradient id="map-edge" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#0e0a07" stopOpacity="1" />
-                <stop offset="0.25" stopColor="#0e0a07" stopOpacity="0" />
+                <stop offset="0" stopColor="#1a0d05" stopOpacity="1" />
+                <stop offset="0.25" stopColor="#1a0d05" stopOpacity="0" />
               </linearGradient>
             </defs>
             <rect width={W} height={H} fill="url(#map-fade)" />
@@ -151,27 +151,27 @@ export function Neighbourhood() {
             {/* Ikeja GRA district */}
             <path
               d="M330 300 C 380 250 540 250 590 310 S 600 470 530 500 S 340 500 320 430 Z"
-              fill="#b8955b"
+              fill="#a8703f"
               fillOpacity="0.06"
-              stroke="#b8955b"
+              stroke="#a8703f"
               strokeOpacity="0.35"
               strokeDasharray="4 6"
             />
-            <text x="345" y="290" fill="#dcbd84" fillOpacity="0.6" fontSize="13" letterSpacing="4" fontFamily="var(--font-inter)">
+            <text x="345" y="290" fill="#d9aa76" fillOpacity="0.6" fontSize="13" letterSpacing="4" fontFamily="var(--font-inter)">
               IKEJA GRA
             </text>
 
             {/* Airport runways */}
-            <g transform="translate(220 112) rotate(-18)" stroke="#f3ece0" strokeOpacity="0.22" fill="none">
+            <g transform="translate(220 112) rotate(-18)" stroke="#fbf1d8" strokeOpacity="0.22" fill="none">
               <rect x="-110" y="-6" width="220" height="12" />
               <rect x="-80" y="22" width="170" height="8" />
             </g>
 
             {streets.major.map((d) => (
-              <path key={d} d={d} fill="none" stroke="#f3ece0" strokeOpacity="0.16" strokeWidth="3" />
+              <path key={d} d={d} fill="none" stroke="#fbf1d8" strokeOpacity="0.16" strokeWidth="3" />
             ))}
             {streets.minor.map((d) => (
-              <path key={d} d={d} fill="none" stroke="#f3ece0" strokeOpacity="0.08" strokeWidth="1.2" />
+              <path key={d} d={d} fill="none" stroke="#fbf1d8" strokeOpacity="0.08" strokeWidth="1.2" />
             ))}
 
             {/* Routes from the apartment */}
@@ -182,7 +182,7 @@ export function Neighbourhood() {
                 pathLength={1}
                 d={route(p.x, p.y)}
                 fill="none"
-                stroke="#dcbd84"
+                stroke="#d9aa76"
                 strokeWidth="1.6"
                 strokeLinecap="round"
               />
@@ -216,7 +216,7 @@ export function Neighbourhood() {
                 <span className="mb-2 rounded-full border border-brass/50 bg-espresso/80 px-3 py-1 text-[0.6rem] tracking-[0.2em] whitespace-nowrap text-brass-light uppercase backdrop-blur-sm">
                   {neighbourhood.home.label}
                 </span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-terracotta shadow-[0_0_40px_rgba(220,189,132,0.55)] ring-2 ring-cream">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-terracotta shadow-[0_0_40px_rgba(217,170,118,0.55)] ring-2 ring-cream">
                   <Monogram className="h-9 w-9 text-cream" ring={false} strokeWidth={0} />
                 </span>
                 <span className="h-10 w-px bg-gradient-to-b from-brass to-transparent" />
