@@ -1,6 +1,7 @@
 # Booking & Reservation System: Phase 1 Architecture Assessment
 
-Status: **awaiting business-owner decisions** (see section 7). No application code has been changed in this phase.
+Status: **Option B approved** (website stays on GitHub Pages; backend on Supabase).
+Phase 2 is documented in [02-phase-2-backend.md](02-phase-2-backend.md). Other decisions in section 7 are still open.
 
 ---
 
