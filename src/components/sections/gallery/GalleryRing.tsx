@@ -66,7 +66,7 @@ const fragment = /* glsl */ `
 
 /** Loads an image (or video) texture; falls back to a warm gradient if it fails. */
 function useItemTexture(item: GalleryItem) {
-  const [tex, setTex] = useState<{ texture: THREE.Texture; w: number; h: number } | null>(null);
+  const [tex, setTex] = useState<{ texture: THREE.Texture; w: number; h: number; video?: HTMLVideoElement } | null>(null);
 
   useEffect(() => {
     let disposed = false;
@@ -98,8 +98,8 @@ function useItemTexture(item: GalleryItem) {
           if (disposed || !video) return;
           texture = new THREE.VideoTexture(video);
           texture.colorSpace = THREE.SRGBColorSpace;
-          setTex({ texture, w: video.videoWidth, h: video.videoHeight });
-          video.play().catch(() => {});
+          // Playback is started/paused by RingPlane depending on whether it faces the viewer.
+          setTex({ texture, w: video.videoWidth, h: video.videoHeight, video });
         },
         { once: true },
       );
@@ -171,6 +171,12 @@ function RingPlane({
     // Brightest when facing the camera.
     const facing = Math.cos(angle - live.current.angle);
     m.uniforms.uDim.value = THREE.MathUtils.lerp(0.25, 1, THREE.MathUtils.smoothstep(facing, 0.2, 1));
+    // Only decode videos that are near the front (keeps phones cool).
+    const video = tex?.video;
+    if (video) {
+      if (facing > 0.55 && video.paused) video.play().catch(() => {});
+      else if (facing <= 0.55 && !video.paused) video.pause();
+    }
   });
 
   return (

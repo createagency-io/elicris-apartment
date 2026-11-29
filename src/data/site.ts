@@ -4,10 +4,14 @@
    Edit text, prices, photos and amenities here. You should never need
    to open a component to change content.
 
-   PHOTOS
-   • Photos in /public/images/elicris/ come from the client's existing
-     website (elicrishotels.com). They are small (≈600px wide) and are a
-     stand-in until the new photoshoot. See ASSETS.md for what's needed.
+   PHOTOS & VIDEO (all in /public/images/elicris/)
+   • Client photoshoot (sharp, 1080px): green-lounge, front-door-dining,
+     dining-lounge, lounge-tv, kitchen.
+   • Client walkthrough video → short silent clips tour-*.mp4 (+ .webp
+     posters) and stills bedroom-tour / bedroom-suite.
+   • Older, smaller photos from elicrishotels.com (≈600px): the rest.
+   ⚠ CONFIRM which apartment type each photo/video shows before using
+     them on specific apartment cards.
    • To swap a photo: put the new file in /public/images and change the
      path below, e.g.  img("lounge-chandelier")  →  "/images/living-room.webp"
    • Compress photos first (https://squoosh.app, WebP, under ~400 KB):
@@ -48,12 +52,12 @@ export const whatsappLink = (message: string) =>
    Navigation (menu overlay). `href` must match a section id.
    --------------------------------------------------------------------- */
 export const nav = [
-  { label: "Apartments", href: "#apartments", image: img("suite-lounge") },
-  { label: "Inside", href: "#inside", image: img("lounge-chandelier") },
+  { label: "Apartments", href: "#apartments", image: img("lounge-tv") },
+  { label: "Inside", href: "#inside", image: img("green-lounge") },
   { label: "Facilities", href: "#facilities", image: img("pool") },
   { label: "Location", href: "#location", image: img("gate-entrance") },
-  { label: "Gallery", href: "#gallery", image: img("one-bed-suite") },
-  { label: "Book", href: "#book", image: img("bedroom-panelled") },
+  { label: "Gallery", href: "#gallery", image: img("bedroom-tour") },
+  { label: "Book", href: "#book", image: img("dining-lounge") },
 ];
 
 /* ---------------------------------------------------------------------
@@ -71,8 +75,8 @@ export const hero = {
   /** The 2.5D walk-in uses three photos, in this order. */
   scenes: {
     street: img("gate-entrance"), // the gated front, from the street
-    door: img("building-front"), // the building entrance
-    living: img("lounge-chandelier"), // the living room
+    door: img("front-door-dining"), // the apartment's front door, straight on
+    living: img("lounge-tv"), // the living room with its warm cove lighting
   },
 
   /**
@@ -181,8 +185,7 @@ export const apartments: Apartment[] = [
 
 /* ---------------------------------------------------------------------
    4. Inside the apartment
-   (No bathroom photo yet, so the 4th room is the workspace. Swap it back
-   to "Bathroom" once the photoshoot is done.)
+   (No bathroom photo yet. Add one here when it's available.)
    --------------------------------------------------------------------- */
 export const insideIntro = { eyebrow: "Inside the apartment" };
 
@@ -190,26 +193,26 @@ export const rooms = [
   {
     name: "Living",
     title: "Room to\nexhale",
-    body: "Deep sofas, a soft chandelier glow and a big screen. A living room made for slow mornings and long evenings.",
-    image: img("lounge-chandelier"),
+    body: "Deep velvet sofas, a soft glow from the ceiling and a big screen. A living room made for slow mornings and long evenings.",
+    image: img("green-lounge"),
   },
   {
     name: "Kitchen",
     title: "Cook like\nyou're home",
-    body: "A kitchenette with a fridge and everything you need for breakfast in, a quick lunch or a late snack.", // ⚠ CONFIRM
-    image: img("studio"),
+    body: "A fitted kitchen with a gas hob, oven, microwave, a full-size fridge and a washing machine.", // ⚠ CONFIRM per apartment type
+    image: img("kitchen"),
+  },
+  {
+    name: "Dining",
+    title: "Dinner\nfor four",
+    body: "A marble dining table for long breakfasts, work sessions or dinner in.",
+    image: img("front-door-dining"),
   },
   {
     name: "Bedroom",
     title: "Sleep,\nproperly",
-    body: "Hotel-grade beds, crisp linen changed for you, heavy curtains and quiet air-conditioning.",
-    image: img("bedroom-warm"),
-  },
-  {
-    name: "Workspace",
-    title: "Work,\nundisturbed",
-    body: "A proper desk, a comfortable chair, fast Wi-Fi and power that stays on through every call.",
-    image: img("workspace"),
+    body: "Hotel-grade beds, crisp linen changed for you, soft lighting and quiet air-conditioning.",
+    image: img("bedroom-tour"),
   },
 ];
 
@@ -270,19 +273,18 @@ export const galleryIntro = {
 };
 
 export const gallery: GalleryItem[] = [
-  { type: "image", src: img("lounge-chandelier"), title: "The lounge" },
-  { type: "image", src: img("one-bed-suite"), title: "One-bedroom suite" },
+  { type: "image", src: img("lounge-tv"), title: "The lounge" },
+  { type: "video", src: "/images/elicris/tour-living.mp4", poster: img("tour-living"), title: "Living room tour" },
+  { type: "image", src: img("front-door-dining"), title: "Dining & entrance" },
+  { type: "image", src: img("bedroom-tour"), title: "Bedroom" },
+  { type: "image", src: img("green-lounge"), title: "Velvet & light" },
+  { type: "video", src: "/images/elicris/tour-bedroom.mp4", poster: img("tour-bedroom"), title: "Bedroom & wardrobe" },
+  { type: "image", src: img("kitchen"), title: "Kitchen" },
+  { type: "image", src: img("dining-lounge"), title: "Open-plan living" },
+  { type: "video", src: "/images/elicris/tour-balcony.mp4", poster: img("tour-balcony"), title: "Balcony" },
+  { type: "image", src: img("bedroom-suite"), title: "Lit wardrobes" },
   { type: "image", src: img("pool"), title: "The pool" }, // ⚠ CONFIRM apartment guests can use it
-  { type: "image", src: img("bedroom-panelled"), title: "Bedroom" },
-  { type: "image", src: img("suite-lounge"), title: "Suite sitting area" },
-  { type: "image", src: img("restaurant"), title: "Restaurant" }, // ⚠ CONFIRM
-  { type: "image", src: img("open-lounge"), title: "Open-plan lounge" },
-  { type: "image", src: img("bedroom-warm"), title: "Bedroom" },
-  { type: "image", src: img("bar"), title: "The bar" }, // ⚠ CONFIRM
-  { type: "image", src: img("studio"), title: "The Studio" },
-  { type: "image", src: img("workspace"), title: "Workspace" },
-  { type: "image", src: img("building-front"), title: "Elicris Place" },
-  // { type: "video", src: "/images/walkthrough.mp4", poster: "/images/walkthrough.jpg", title: "Walkthrough" },
+  { type: "video", src: "/images/elicris/tour-kitchen.mp4", poster: img("tour-kitchen"), title: "Kitchen tour" },
 ];
 
 /* ---------------------------------------------------------------------
@@ -313,7 +315,7 @@ export const booking = {
   title: "Come home\nto GRA",
   body: "Choose your dates and we'll confirm availability on WhatsApp, usually within minutes.",
   maxGuests: 8,
-  image: img("bedroom-panelled"),
+  image: img("dining-lounge"),
 };
 
 /* ---------------------------------------------------------------------
