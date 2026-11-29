@@ -319,6 +319,32 @@ export const booking = {
 };
 
 /* ---------------------------------------------------------------------
+   Booking page (/book)
+   ⚠ CONFIRM WITH OWNER: everything in bookingRules. Until capacities are
+   confirmed, guest limits are shown as "to be confirmed" and the flow ends
+   with a WhatsApp booking request instead of an online payment.
+   --------------------------------------------------------------------- */
+export const bookingRules = {
+  capacitiesConfirmed: false,
+  /** Guest limit offered while capacities are unconfirmed. */
+  maxGuestsPerRequest: 8,
+  maxNights: 60,
+  maxAdvanceDays: 365,
+  checkInTime: null as string | null, // e.g. "14:00"
+  checkOutTime: null as string | null, // e.g. "12:00"
+  chargesNote: "Any taxes, service charges or caution deposit will be confirmed before you pay.",
+};
+
+export const bookingPage = {
+  eyebrow: "Reservations",
+  title: "Book your\nstay",
+  intro: "Choose your apartment and dates. It takes about a minute.",
+  steps: ["Apartment", "Dates", "Your details", "Summary"],
+  requestModeNote:
+    "Online payment is coming soon. For now, send your booking request and we'll confirm availability and payment on WhatsApp, usually within minutes.",
+};
+
+/* ---------------------------------------------------------------------
    10. Footer
    --------------------------------------------------------------------- */
 export const footer = {

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { SELECT_APARTMENT_EVENT } from "@/lib/booking";
+import Link from "next/link";
+import { SELECT_APARTMENT_EVENT, bookingQuery } from "@/lib/booking";
 import { lines } from "@/lib/format";
 import { apartments, booking, brand, whatsappLink } from "@/data/site";
 import { SafeImage } from "@/components/ui/SafeImage";
@@ -156,19 +157,29 @@ export function Booking() {
                 </span>
               )}
             </div>
-            <a
-              href={whatsappLink(message)}
-              target="_blank"
-              rel="noreferrer"
-              aria-disabled={datesInvalid}
-              onClick={(e) => datesInvalid && e.preventDefault()}
-              className={`btn-primary ${datesInvalid ? "pointer-events-none opacity-40" : ""}`}
-            >
-              Book via WhatsApp
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={whatsappLink(message)}
+                target="_blank"
+                rel="noreferrer"
+                aria-disabled={datesInvalid}
+                onClick={(e) => datesInvalid && e.preventDefault()}
+                className={`btn-line ${datesInvalid ? "pointer-events-none opacity-40" : ""}`}
+              >
+                Ask on WhatsApp
+              </a>
+              <Link
+                href={bookingQuery({ apartment: aptId, checkIn, checkOut, guests })}
+                aria-disabled={datesInvalid}
+                onClick={(e) => datesInvalid && e.preventDefault()}
+                className={`btn-primary ${datesInvalid ? "pointer-events-none opacity-40" : ""}`}
+              >
+                Continue booking
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </Link>
+            </div>
           </div>
         </form>
 

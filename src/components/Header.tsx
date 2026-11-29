@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { onIntroDone } from "@/lib/intro";
 import { scrollToTarget } from "@/lib/scroll";
@@ -85,16 +86,9 @@ export function Header() {
           </a>
 
           <div className="flex items-center gap-3 sm:gap-5">
-            <a
-              href="#book"
-              onClick={(e) => {
-                e.preventDefault();
-                go("#book");
-              }}
-              className="btn-primary !px-4 !py-2.5 sm:!px-6 sm:!py-3"
-            >
+            <Link href="/book" className="btn-primary !px-4 !py-2.5 sm:!px-6 sm:!py-3">
               Book Now
-            </a>
+            </Link>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
