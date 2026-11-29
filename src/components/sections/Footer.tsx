@@ -42,7 +42,7 @@ export function Footer() {
   const link = "transition-colors duration-500 hover:text-brass-light";
 
   return (
-    <footer ref={root} className="relative overflow-hidden bg-espresso px-5 pt-24 pb-8 sm:px-10">
+    <footer ref={root} className="theme-light relative overflow-hidden bg-espresso px-5 pt-24 pb-8 sm:px-10">
       <div className="rule mb-16 opacity-30" />
 
       <h2 aria-label={footer.wordmark} className="display flex justify-between overflow-hidden pb-[0.04em] text-[22vw] leading-[0.8] text-ivory">

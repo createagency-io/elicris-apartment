@@ -100,7 +100,7 @@ export function Neighbourhood() {
   );
 
   return (
-    <section ref={root} id="location" aria-label={neighbourhood.eyebrow} className="relative flex min-h-svh flex-col overflow-hidden bg-espresso px-5 pt-24 pb-10 sm:px-10 md:flex-row md:items-center md:gap-10">
+    <section ref={root} id="location" aria-label={neighbourhood.eyebrow} className="theme-light relative flex min-h-svh flex-col overflow-hidden bg-espresso px-5 pt-24 pb-10 sm:px-10 md:flex-row md:items-center md:gap-10">
       {/* Text + list of places */}
       <div className="relative z-10 md:w-[34%] md:shrink-0">
         <p data-loc-head className="eyebrow">{neighbourhood.eyebrow}</p>
@@ -134,15 +134,15 @@ export function Neighbourhood() {
           <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
             <defs>
               <radialGradient id="map-fade" cx="50%" cy="55%" r="60%">
-                <stop offset="0" stopColor="#2c160a" />
-                <stop offset="1" stopColor="#1a0d05" />
+                <stop offset="0" style={{ stopColor: "var(--color-espresso-2)" }} />
+                <stop offset="1" style={{ stopColor: "var(--color-espresso)" }} />
               </radialGradient>
               <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M40 0H0V40" fill="none" stroke="#fbf1d8" strokeOpacity="0.035" />
+                <path d="M40 0H0V40" fill="none" className="stroke-ivory" strokeOpacity="0.06" />
               </pattern>
               <linearGradient id="map-edge" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#1a0d05" stopOpacity="1" />
-                <stop offset="0.25" stopColor="#1a0d05" stopOpacity="0" />
+                <stop offset="0" style={{ stopColor: "var(--color-espresso)" }} stopOpacity="1" />
+                <stop offset="0.25" style={{ stopColor: "var(--color-espresso)" }} stopOpacity="0" />
               </linearGradient>
             </defs>
             <rect width={W} height={H} fill="url(#map-fade)" />
@@ -151,27 +151,26 @@ export function Neighbourhood() {
             {/* Ikeja GRA district */}
             <path
               d="M330 300 C 380 250 540 250 590 310 S 600 470 530 500 S 340 500 320 430 Z"
-              fill="#a8703f"
-              fillOpacity="0.06"
-              stroke="#a8703f"
+              className="fill-brass stroke-brass"
+              fillOpacity="0.08"
               strokeOpacity="0.35"
               strokeDasharray="4 6"
             />
-            <text x="345" y="290" fill="#d9aa76" fillOpacity="0.6" fontSize="13" letterSpacing="4" fontFamily="var(--font-inter)">
+            <text x="345" y="290" className="fill-brass-light" fillOpacity="0.8" fontSize="13" letterSpacing="4" fontFamily="var(--font-inter)">
               IKEJA GRA
             </text>
 
             {/* Airport runways */}
-            <g transform="translate(220 112) rotate(-18)" stroke="#fbf1d8" strokeOpacity="0.22" fill="none">
+            <g transform="translate(220 112) rotate(-18)" className="stroke-ivory" strokeOpacity="0.25" fill="none">
               <rect x="-110" y="-6" width="220" height="12" />
               <rect x="-80" y="22" width="170" height="8" />
             </g>
 
             {streets.major.map((d) => (
-              <path key={d} d={d} fill="none" stroke="#fbf1d8" strokeOpacity="0.16" strokeWidth="3" />
+              <path key={d} d={d} fill="none" className="stroke-ivory" strokeOpacity="0.2" strokeWidth="3" />
             ))}
             {streets.minor.map((d) => (
-              <path key={d} d={d} fill="none" stroke="#fbf1d8" strokeOpacity="0.08" strokeWidth="1.2" />
+              <path key={d} d={d} fill="none" className="stroke-ivory" strokeOpacity="0.1" strokeWidth="1.2" />
             ))}
 
             {/* Routes from the apartment */}
@@ -182,8 +181,8 @@ export function Neighbourhood() {
                 pathLength={1}
                 d={route(p.x, p.y)}
                 fill="none"
-                stroke="#d9aa76"
-                strokeWidth="1.6"
+                className="stroke-chocolate"
+                strokeWidth="1.8"
                 strokeLinecap="round"
               />
             ))}
@@ -197,7 +196,7 @@ export function Neighbourhood() {
               <span data-place-dot className="absolute -top-1.5 -left-1.5 h-3 w-3 rounded-full border border-brass-light bg-espresso" />
               <div data-upright className="absolute bottom-0 left-0 origin-bottom" style={{ transformStyle: "preserve-3d" }}>
                 <div data-place-label className="pb-4 text-center whitespace-nowrap">
-                  <span className="block rounded-full bg-brass px-2.5 py-1 text-[0.6rem] font-medium tracking-[0.12em] text-espresso sm:text-xs">
+                  <span className="block rounded-full bg-chocolate px-2.5 py-1 text-[0.6rem] font-medium tracking-[0.12em] text-cream sm:text-xs">
                     {p.time}
                   </span>
                   <span className="mt-1.5 block text-[0.6rem] tracking-[0.08em] text-ivory sm:text-xs">{p.name}</span>

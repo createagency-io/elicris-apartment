@@ -116,7 +116,7 @@ export function Gallery() {
   const current = gallery[activeIndex];
 
   return (
-    <section ref={root} id="gallery" aria-label={galleryIntro.title} className="relative h-svh overflow-hidden bg-espresso">
+    <section ref={root} id="gallery" aria-label={galleryIntro.title} className="theme-light relative h-svh overflow-hidden bg-espresso">
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-end justify-between px-5 pt-24 sm:px-10">
         <div>
           <p data-gal-head className="eyebrow">{galleryIntro.eyebrow}</p>

@@ -24,6 +24,8 @@
   --color-ink: #331d13;
   --color-caramel: #8c5c34;
   --color-terracotta: #b05447; /* logo */
+  --color-cta: #b01a1a; /* Elicris red: Book Now buttons */
+  --color-cta-hover: #c8302a;
   --color-cream: #eadfc1; /* logo */
 
   --font-serif: var(--font-cormorant), "Times New Roman", serif;
@@ -35,7 +37,7 @@
 
 @layer base {
   html {
-    background: var(--color-espresso);
+    background: #ead3b2;
     color: var(--color-ivory);
     -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
@@ -43,7 +45,7 @@
 
   body {
     font-family: var(--font-sans);
-    background: var(--color-espresso);
+    background: #ead3b2;
     overflow-x: clip;
   }
 
@@ -86,15 +88,15 @@
     letter-spacing: 0.01em;
   }
 
-  /* Gold pill button. */
-  .btn-gold {
+  /* Primary pill button: Elicris red (Book Now, Reserve…). */
+  .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
     border-radius: 999px;
-    background: var(--color-brass);
-    color: var(--color-espresso);
+    background: var(--color-cta);
+    color: #fbf1d8;
     font-size: 0.6875rem;
     font-weight: 500;
     letter-spacing: 0.22em;
@@ -104,8 +106,8 @@
       background-color 0.5s var(--ease-out-lux),
       transform 0.5s var(--ease-out-lux);
   }
-  .btn-gold:hover {
-    background: var(--color-brass-light);
+  .btn-primary:hover {
+    background: var(--color-cta-hover);
   }
 
   /* Outline button. */
@@ -145,13 +147,37 @@
   }
 }
 
-/* Cream sections (like Elicris's posts): chocolate text on cream. */
+/* ------------------------------------------------------------------
+   LIGHT THEME: most of the site. Light caramel background with dark
+   chocolate text. It works by re-pointing the colour tokens inside
+   the section, so every component flips without code changes:
+   "espresso" (backgrounds) becomes light caramel and "ivory" (text)
+   becomes dark chocolate. Sections WITHOUT this class (preloader,
+   hero) stay dark.
+   ------------------------------------------------------------------ */
 .theme-light {
-  background: var(--color-ivory);
-  color: var(--color-ink);
+  --color-espresso: #ead3b2; /* light caramel: the main background */
+  --color-espresso-2: #e2c7a2;
+  --color-umber: #d6b78e;
+  --color-ivory: #331d13; /* dark chocolate text */
+  --color-ivory-dim: #5a3e2b;
+  --color-stone: #7a5a40;
+  --color-smoke: #b89670;
+  --color-brass: #8c5c34; /* caramel accents */
+  --color-brass-light: #7a4520;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
 }
 .theme-light .eyebrow {
   color: var(--color-chocolate);
+}
+.theme-light input[type="date"] {
+  color-scheme: light;
+}
+/* Cream variant for a few sections, like Elicris's Instagram posts. */
+.theme-cream {
+  --color-espresso: #fbf1d8;
+  --color-espresso-2: #f3e4c6;
 }
 
 /* Very subtle film grain over the whole site. Static image = no runtime cost. */

@@ -82,7 +82,7 @@ export const ApartmentCard = forwardRef<HTMLDivElement, Props>(function Apartmen
             className="object-cover transition-transform duration-[1600ms] ease-[var(--ease-out-lux)] group-hover:scale-[1.04]"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/30 to-espresso/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-espresso from-15% via-espresso/80 via-40% to-transparent to-75%" />
 
         {/* Light sheen that follows the mouse */}
         <div

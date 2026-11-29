@@ -74,7 +74,7 @@ export function ApartmentDetail({
       role="dialog"
       aria-modal="true"
       aria-label={a.name}
-      className="fixed inset-0 z-[70] bg-espresso"
+      className="theme-light fixed inset-0 z-[70] bg-espresso"
       style={{ clipPath: "inset(50% 50% 50% 50%)" }}
     >
       <div className="grid h-full grid-rows-[42svh_1fr] md:grid-cols-[1.15fr_1fr] md:grid-rows-1">
@@ -127,7 +127,7 @@ export function ApartmentDetail({
             <p className="text-ivory-dim">
               from <Price amount={a.priceFrom} className="font-serif text-3xl text-ivory" /> / night
             </p>
-            <button type="button" className="btn-gold" onClick={() => close(onBook)}>
+            <button type="button" className="btn-primary" onClick={() => close(onBook)}>
               Check availability
             </button>
           </div>

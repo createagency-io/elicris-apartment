@@ -65,7 +65,7 @@ export function Inside() {
   );
 
   return (
-    <section ref={root} id="inside" aria-label={insideIntro.eyebrow} className="relative bg-espresso-2">
+    <section ref={root} id="inside" aria-label={insideIntro.eyebrow} className="theme-light theme-cream relative bg-espresso">
       {/* ---------- Animated version ---------- */}
       <div className="relative motion-reduce:hidden" style={{ height: `${rooms.length * 100}svh` }}>
         <div className="sticky top-0 grid h-svh grid-rows-[1fr_auto] gap-5 px-5 pt-20 pb-6 md:grid-cols-[0.85fr_1fr] md:grid-rows-1 md:gap-12 md:px-10 md:py-24">

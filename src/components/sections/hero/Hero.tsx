@@ -274,7 +274,7 @@ export function Hero({ frames = hero.frames }: HeroProps) {
             ))}
           </h2>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <a data-cta href={hero.primaryCta.href} onClick={go(hero.primaryCta.href)} className="btn-gold invisible opacity-0">
+            <a data-cta href={hero.primaryCta.href} onClick={go(hero.primaryCta.href)} className="btn-primary invisible opacity-0">
               {hero.primaryCta.label}
             </a>
             <a data-cta href={hero.secondaryCta.href} onClick={go(hero.secondaryCta.href)} className="btn-line invisible opacity-0">

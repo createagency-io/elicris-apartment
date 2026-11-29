@@ -91,7 +91,7 @@ export function Header() {
                 e.preventDefault();
                 go("#book");
               }}
-              className="btn-gold !px-4 !py-2.5 sm:!px-6 sm:!py-3"
+              className="btn-primary !px-4 !py-2.5 sm:!px-6 sm:!py-3"
             >
               Book Now
             </a>
