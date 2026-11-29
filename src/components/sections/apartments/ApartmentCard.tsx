@@ -102,7 +102,7 @@ export const ApartmentCard = forwardRef<HTMLDivElement, Props>(function Apartmen
             Sleeps {a.sleeps} guests <span className="text-brass">·</span> {a.sizeSqm} m²
           </p>
           <div className="rule my-5 opacity-30" />
-          <div className="flex items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
             <p className="text-sm text-ivory-dim">
               from <Price amount={a.priceFrom} className="font-serif text-2xl text-ivory" /> / night
             </p>

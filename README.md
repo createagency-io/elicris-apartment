@@ -1,36 +1,144 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Elicris Apartment: demo website
 
-## Getting Started
+A one-page, scroll-driven website for **Elicris Apartment**, serviced apartments at
+86 Oduduwa Crescent, Ikeja GRA, Lagos.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · GSAP + ScrollTrigger · Lenis · Three.js via React Three Fiber + drei
+
+---
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 20 or newer.
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Use your browser's device toolbar to check the phone layout. Most guests will be on a phone.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other commands:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | What it does                                   |
+| --------------- | ---------------------------------------------- |
+| `npm run build` | Production build (run before deploying)        |
+| `npm start`     | Serve the production build locally             |
+| `npm run lint`  | Check the code for mistakes                    |
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Change the content (no coding needed)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Everything the visitor reads or sees is in one file: [`src/data/site.ts`](src/data/site.ts).**
+Text, prices, apartments, rooms, facilities, map places, gallery, reviews and contact details.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Search that file for `⚠ CONFIRM`. Each match is a placeholder the client must confirm:
 
-## Deploy on Vercel
+- [ ] Apartment names, sizes, guest counts and **prices**
+- [ ] Facilities list (24/7 power, security, Wi-Fi, housekeeping, parking, airport pickup)
+- [ ] Drive times on the neighbourhood map
+- [ ] **Reviews**: currently placeholder text. Replace with real reviews (with permission).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Swap in the client's photos
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Put the photos in `public/images/` (e.g. `public/images/living-room.jpg`).
+2. In `src/data/site.ts`, replace a placeholder such as `ph("1600210492486-724fe5c67fb0")`
+   with the path `"/images/living-room.jpg"`.
+3. Once no `ph(...)` placeholders are left, you can delete the `ph` helper and the
+   `images.unsplash.com` entry in `next.config.ts`.
+
+Tips: landscape photos about 2400px wide. JPG is fine, because Next.js serves AVIF/WebP automatically.
+If any photo fails to load, a branded fallback (`public/images/placeholder.svg`) is shown instead.
+
+### Add a video to the gallery
+
+Add an entry like this to `gallery` in `site.ts` (keep videos short, muted, ~1280px wide, under ~4 MB):
+
+```ts
+{ type: "video", src: "/images/walkthrough.mp4", poster: "/images/walkthrough.jpg", title: "Walkthrough" },
+```
+
+---
+
+## Upgrade the hero to a real filmed walk-in
+
+The hero currently fakes the walk-in with three layered photos (street → door → living room).
+It is built to switch to a scroll-scrubbed **image sequence** from a real video:
+
+1. Film a slow, steady walk from the gate into the living room (a gimbal helps a lot), 5–8 seconds.
+2. Export ~150 frames with [ffmpeg](https://ffmpeg.org):
+
+   ```bash
+   mkdir -p public/images/arrival && ffmpeg -i walkin.mp4 -vf "fps=20,scale=1600:-2" -c:v libwebp -quality 72 public/images/arrival/frame-%03d.webp
+   ```
+
+3. In `src/data/site.ts`, set `hero.frames`:
+
+   ```ts
+   frames: { count: 150, path: (i) => `/images/arrival/frame-${String(i).padStart(3, "0")}.webp` },
+   ```
+
+The hero then draws the frames on a `<canvas>` (`HeroFrameSequence.tsx`). Text, warm light-up and
+buttons stay the same. You can also pass `frames` straight to `<Hero frames={…} />`.
+
+---
+
+## Folder structure
+
+```
+src/
+├── app/
+│   ├── layout.tsx            Fonts (Cormorant Garamond + Inter), page title / SEO
+│   ├── page.tsx              The page: lists every section in order
+│   └── globals.css           Colours, fonts, buttons (design tokens)
+├── data/
+│   └── site.ts               ★ ALL CONTENT LIVES HERE
+├── lib/
+│   ├── gsap.ts               GSAP + ScrollTrigger setup (import GSAP from here)
+│   ├── scroll.ts             Smooth-scroll helpers: scrollToTarget(), lockScroll()
+│   ├── intro.ts              "Preloader finished" signal
+│   ├── booking.ts            Preselects an apartment in the booking form
+│   └── format.ts             Small helpers
+└── components/
+    ├── providers/SmoothScroll.tsx   Lenis smooth scrolling
+    ├── Preloader.tsx         0. Monogram draw + counter + doors open
+    ├── Header.tsx            Sticky bar: logo, Book Now, menu button
+    ├── Menu.tsx              Full-screen ivory menu
+    ├── WhatsAppButton.tsx    Floating WhatsApp button
+    ├── ui/                   Monogram, SafeImage, Price, icons…
+    └── sections/
+        ├── hero/             1. The Arrival (walk-in) + image-sequence upgrade
+        ├── Statement.tsx     2. Word-by-word reveal
+        ├── apartments/       3. Horizontal cards, 3D tilt, detail view
+        ├── Inside.tsx        4. Sticky split: rooms
+        ├── Facilities.tsx    5. Icons settle from 3D into a grid
+        ├── Neighbourhood.tsx 6. Tilted map, pin, routes
+        ├── gallery/          7. WebGL ring (lazy-loaded)
+        ├── Reviews.tsx       8. Marquee
+        ├── Booking.tsx       9. WhatsApp booking form
+        └── Footer.tsx        10. Rising wordmark
+```
+
+---
+
+## Notes for the developer taking over (Jonathan)
+
+- **Deploy:** built for [Vercel](https://vercel.com) (import the repo, no settings needed). The page is
+  fully static. Image optimisation (`/_next/image`) needs a Node host such as Vercel. The gallery textures go
+  through it too, so a pure static export (`output: "export"`) would need changes.
+- **Booking** has no backend. `Booking.tsx` builds a `wa.me` link with a prefilled message.
+- **Animation conventions:** every animated component uses `useGSAP` with `gsap.matchMedia()`, so
+  everything is cleaned up on unmount and `prefers-reduced-motion` users get static layouts
+  (Lenis is off, pins are off, and the gallery falls back to a swipeable row).
+- **Performance:** only transforms, opacity and clip-path are animated. Three.js is code-split and only
+  downloads near the gallery, and it renders only while the gallery is on screen, with DPR lowered
+  automatically on slow devices (drei `PerformanceMonitor`). Lenis leaves native touch scrolling alone
+  on phones.
+- **Pinned sections** (Apartments, Neighbourhood, Gallery) must stay in page order in `page.tsx`. If you
+  add a pinned section, create its ScrollTrigger on mount (not after a state change).
+- This Next.js version has an `AGENTS.md` and bundled docs in `node_modules/next/dist/docs/`. Check
+  them for API changes (e.g. `next/image` uses `preload` instead of `priority`).

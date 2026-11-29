@@ -300,7 +300,7 @@ export const gallery: GalleryItem[] = [
    --------------------------------------------------------------------- */
 export const reviewsIntro = {
   eyebrow: "Guest notes",
-  title: "Placeholder reviews",
+  title: "What guests say",
   note: "Sample text for the demo. Real guest reviews will go here.",
 };
 
